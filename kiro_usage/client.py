@@ -4,8 +4,8 @@ https://app.kiro.dev/settings/account.
 
 `GetUsageLimits` and `ListAvailableProfiles` are internal operations used by
 Kiro's own clients (kiro-cli, the Kiro IDE) — they are NOT documented as public
-AWS APIs. This module was built by inspecting the kiro-cli binary. AWS could
-change or restrict these operations at any time without notice.
+AWS APIs. AWS could change or restrict these operations at any time without
+notice.
 """
 from typing import Any
 

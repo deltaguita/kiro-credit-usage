@@ -2,12 +2,12 @@
 
 [EN](README.md) | [繁中](README.zh-TW.md)
 
-> **⚠️ Unofficial, reverse-engineered tool.** This was built by inspecting the
-> `kiro-cli` binary to find the internal AWS API operation (`GetUsageLimits`)
-> that the official Kiro account page calls — that operation is not part of
-> AWS's public, documented API surface. It's read-only and only queries your
-> own account, but it may break at any time. See the full caveats section
-> below before relying on it.
+> **⚠️ Unofficial tool, undocumented API.** This calls an internal AWS API
+> operation (`GetUsageLimits`) that isn't part of AWS's public, documented
+> API surface — it's the same one the official Kiro account page uses
+> internally. It works today, but AWS could change or remove it at any time
+> without notice. It's read-only and only queries your own account. See the
+> full caveats section below before relying on it.
 
 Check your official [Kiro](https://kiro.dev) credit usage — the same number
 shown at app.kiro.dev/settings/account — from the command line or from
@@ -32,9 +32,9 @@ Credits: 10523.22 / 1000.00 (1052.3%)
 ## ⚠️ Please read before using
 
 This is **not an official Kiro or AWS tool**, and it is **not endorsed by
-either**. It was built by inspecting the `kiro-cli` binary to find the
-internal AWS API operation (`GetUsageLimits`) that the official account page
-calls — that operation is not part of AWS's public, documented API surface.
+either**. It calls an internal AWS API operation (`GetUsageLimits`) that the
+official account page uses — that operation is not part of AWS's public,
+documented API surface.
 
 Concretely, that means:
 

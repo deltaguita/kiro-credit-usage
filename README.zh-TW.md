@@ -2,10 +2,10 @@
 
 [EN](README.md) | [繁中](README.zh-TW.md)
 
-> **⚠️ 非官方、逆向工程工具。** 做法是逆向分析 `kiro-cli` 執行檔，找出官方帳號
-> 頁面實際呼叫的內部 AWS API operation（`GetUsageLimits`）——這個 operation 並
-> 不屬於 AWS 公開文件化的 API。它是唯讀、只查詢你自己的帳號，但隨時可能失效。
-> 使用前請詳閱下方完整警語段落。
+> **⚠️ 非官方工具，呼叫的是未公開 API。** 這個工具呼叫的是一個未被 AWS 公開文件化
+> 的內部 API operation（`GetUsageLimits`）——跟官方 Kiro 帳號頁面內部使用的是同
+> 一個。目前可以正常運作，但 AWS 隨時可能在不通知的情況下改變或移除它。它是唯
+> 讀，只查詢你自己的帳號。使用前請詳閱下方完整警語段落。
 
 查詢你的官方 [Kiro](https://kiro.dev) credits 用量——跟
 app.kiro.dev/settings/account 頁面上顯示的是同一份數字——透過命令列或 Python
@@ -29,9 +29,9 @@ Credits: 10523.22 / 1000.00 (1052.3%)
 
 ## ⚠️ 使用前請先閱讀
 
-這**不是 Kiro 或 AWS 的官方工具**，也**未經任一方背書認可**。做法是逆向分析
-`kiro-cli` 執行檔，找出官方帳號頁面實際呼叫的內部 AWS API operation
-（`GetUsageLimits`）——這個 operation 並不屬於 AWS 公開文件化的 API。
+這**不是 Kiro 或 AWS 的官方工具**，也**未經任一方背書認可**。它呼叫的是官方帳號
+頁面內部使用的一個 AWS API operation（`GetUsageLimits`）——這個 operation 並不
+屬於 AWS 公開文件化的 API。
 
 具體來說這意味著：
 
