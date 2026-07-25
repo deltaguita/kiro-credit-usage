@@ -62,6 +62,12 @@ pip install git+https://github.com/deltaguita/kiro-credit-usage.git
 （刻意不發佈到 PyPI——這個工具的定位是「有需要就 clone 來用」，而不是會出現在
 套件搜尋結果裡讓人隨手安裝的東西。）
 
+如果你是從另一個專案依賴這個工具，建議釘住特定版本，而不是永遠追蹤 `master`：
+
+```bash
+pip install git+https://github.com/deltaguita/kiro-credit-usage.git@v0.1.0
+```
+
 或直接 clone 後本機安裝：
 
 ```bash
@@ -138,6 +144,10 @@ pytest tests/ -v
 ```
 
 測試全部使用 mock，不需要真實的 Kiro/AWS 憑證即可執行。
+
+## Changelog
+
+見 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 授權
 

@@ -69,6 +69,13 @@ pip install git+https://github.com/deltaguita/kiro-credit-usage.git
 (Not published to PyPI on purpose — this stays a "clone it if you need it"
 tool rather than something that shows up in package search results.)
 
+To pin a specific version instead of tracking `master` (recommended if you're
+depending on this from another project):
+
+```bash
+pip install git+https://github.com/deltaguita/kiro-credit-usage.git@v0.1.0
+```
+
 Or just clone and install locally:
 
 ```bash
@@ -148,6 +155,10 @@ pytest tests/ -v
 ```
 
 Tests are fully mocked — no real Kiro/AWS credentials are needed to run them.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
