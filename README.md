@@ -2,6 +2,13 @@
 
 [EN](README.md) | [繁中](README.zh-TW.md)
 
+> **⚠️ Unofficial, reverse-engineered tool.** This was built by inspecting the
+> `kiro-cli` binary to find the internal AWS API operation (`GetUsageLimits`)
+> that the official Kiro account page calls — that operation is not part of
+> AWS's public, documented API surface. It's read-only and only queries your
+> own account, but it may break at any time. See the full caveats section
+> below before relying on it.
+
 Check your official [Kiro](https://kiro.dev) credit usage — the same number
 shown at app.kiro.dev/settings/account — from the command line or from
 Python, without opening a browser.

@@ -2,6 +2,11 @@
 
 [EN](README.md) | [繁中](README.zh-TW.md)
 
+> **⚠️ 非官方、逆向工程工具。** 做法是逆向分析 `kiro-cli` 執行檔，找出官方帳號
+> 頁面實際呼叫的內部 AWS API operation（`GetUsageLimits`）——這個 operation 並
+> 不屬於 AWS 公開文件化的 API。它是唯讀、只查詢你自己的帳號，但隨時可能失效。
+> 使用前請詳閱下方完整警語段落。
+
 查詢你的官方 [Kiro](https://kiro.dev) credits 用量——跟
 app.kiro.dev/settings/account 頁面上顯示的是同一份數字——透過命令列或 Python
 呼叫，不需要開瀏覽器。
