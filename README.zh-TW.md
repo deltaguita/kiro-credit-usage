@@ -64,9 +64,6 @@ Center、以及外部身份提供者（如 Microsoft Entra ID、Okta）。
 pip install git+https://github.com/deltaguita/kiro-credit-usage.git
 ```
 
-（刻意不發佈到 PyPI——這個工具的定位是「有需要就 clone 來用」，而不是會出現在
-套件搜尋結果裡讓人隨手安裝的東西。）
-
 如果你是從另一個專案依賴這個工具，建議釘住特定版本，而不是永遠追蹤 `master`：
 
 ```bash

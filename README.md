@@ -73,9 +73,6 @@ expand support.
 pip install git+https://github.com/deltaguita/kiro-credit-usage.git
 ```
 
-(Not published to PyPI on purpose — this stays a "clone it if you need it"
-tool rather than something that shows up in package search results.)
-
 To pin a specific version instead of tracking `master` (recommended if you're
 depending on this from another project):
 
