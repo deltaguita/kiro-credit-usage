@@ -19,7 +19,7 @@ from .auth import (
     load_cached_credentials,
     refresh_access_token,
 )
-from .client import get_usage_limits, resolve_profile_arn
+from .client import DEFAULT_SERVICE_REGION, get_usage_limits, resolve_profile_arn
 from .exceptions import (
     KiroUsageError,
     NotLoggedInError,
@@ -57,8 +57,9 @@ def get_usage(
             (default: ~/.aws/sso/cache).
         token_filename: Name of the cached Kiro token file within cache_dir
             (default: "kiro-auth-token.json").
-        region: Override the AWS region. Defaults to the region recorded in the
-            cached token.
+        region: Override the CodeWhisperer service region. Defaults to
+            ``us-east-1``; this does not change the SSO/OIDC region recorded in
+            the cached credentials.
 
     Returns:
         A KiroUsage object with subscription info and usage breakdowns.
@@ -72,10 +73,9 @@ def get_usage(
         UsageQueryError: the GetUsageLimits API call failed.
     """
     creds = load_cached_credentials(cache_dir, token_filename)
-    if region:
-        creds.region = region
+    service_region = region or DEFAULT_SERVICE_REGION
 
     access_token = refresh_access_token(creds)
-    profile_arn = resolve_profile_arn(creds.region, access_token)
-    data = get_usage_limits(creds.region, access_token, profile_arn)
+    profile_arn = resolve_profile_arn(service_region, access_token)
+    data = get_usage_limits(service_region, access_token, profile_arn)
     return KiroUsage.from_api(data)

@@ -26,9 +26,14 @@ SAMPLE_USAGE_RESPONSE = {
 
 
 def test_list_available_profiles_success():
-    with patch("kiro_usage.client.post_json", return_value=(200, {"profiles": [{"arn": "arn:1"}]})):
+    with patch("kiro_usage.client.post_json", return_value=(200, {"profiles": [{"arn": "arn:1"}]})) as post_json:
         profiles = client.list_available_profiles("us-east-1", "token")
     assert profiles == [{"arn": "arn:1"}]
+    assert post_json.call_args.args[0] == "https://codewhisperer.us-east-1.amazonaws.com/"
+
+
+def test_default_service_region_is_us_east_1():
+    assert client.DEFAULT_SERVICE_REGION == "us-east-1"
 
 
 def test_resolve_profile_arn_no_profiles():

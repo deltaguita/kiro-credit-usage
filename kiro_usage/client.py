@@ -13,6 +13,7 @@ from .exceptions import ProfileResolutionError, UsageQueryError
 from .http import post_json
 
 SERVICE_TARGET_PREFIX = "AmazonCodeWhispererService"
+DEFAULT_SERVICE_REGION = "us-east-1"
 
 
 def _endpoint(region: str) -> str:
