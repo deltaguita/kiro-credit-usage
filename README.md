@@ -50,6 +50,47 @@ Concretely, that means:
   [app.kiro.dev/settings/account](https://app.kiro.dev/settings/account) page
   as the source of truth for what you'll actually be billed.
 
+### SSO region and service region
+
+The region in the cached Kiro SSO token is the **SSO/OIDC region**. It is used
+only to refresh the token, for example `oidc.eu-west-1.amazonaws.com`. The
+CodeWhisperer Runtime API uses a separate **service region**, which defaults to
+`us-east-1` in this project. Do not edit the cached token's `region` field to
+change the service endpoint.
+
+The CLI uses the correct split by default:
+
+```bash
+kiro-credit-usage --json
+```
+
+If the service endpoint ever needs to be overridden, use `--service-region`;
+this does not affect the SSO region:
+
+```bash
+kiro-credit-usage --service-region us-east-1 --json
+```
+
+### SSO region and service region
+
+The region in the cached Kiro SSO token is the **SSO/OIDC region**. It is used
+only to refresh the token, for example `oidc.eu-west-1.amazonaws.com`. The
+CodeWhisperer Runtime API uses a separate **service region**, which defaults to
+`us-east-1` in this project. Do not edit the cached token's `region` field to
+change the service endpoint.
+
+The CLI uses the correct split by default:
+
+```bash
+kiro-credit-usage --json
+```
+
+If the service endpoint ever needs to be overridden, use `--service-region`;
+this does not affect the SSO region:
+
+```bash
+kiro-credit-usage --service-region us-east-1 --json
+```
 ### Which login methods are supported?
 
 Kiro supports five login methods: GitHub, Google, AWS Builder ID, AWS IAM

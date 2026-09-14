@@ -4,6 +4,7 @@ import json
 import sys
 
 from .auth import DEFAULT_CACHE_DIR, DEFAULT_TOKEN_FILENAME
+from .client import DEFAULT_SERVICE_REGION
 from .exceptions import KiroUsageError
 from . import get_usage
 
@@ -21,6 +22,14 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--json", action="store_true", help="Print raw JSON instead of a summary")
     parser.add_argument(
+        "--service-region",
+        default=None,
+        help=(
+            "CodeWhisperer API region (default: "
+            f"{DEFAULT_SERVICE_REGION}; SSO region comes from the cached token)"
+        ),
+    )
+    parser.add_argument(
         "--cache-dir",
         default=DEFAULT_CACHE_DIR,
         help=f"AWS SSO cache directory (default: {DEFAULT_CACHE_DIR})",
@@ -33,7 +42,11 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        usage = get_usage(cache_dir=args.cache_dir, token_filename=args.token_file)
+        usage = get_usage(
+            cache_dir=args.cache_dir,
+            token_filename=args.token_file,
+            region=args.service_region,
+        )
     except KiroUsageError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
