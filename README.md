@@ -58,7 +58,13 @@ CodeWhisperer Runtime API uses a separate **service region**, which defaults to
 `us-east-1` in this project. Do not edit the cached token's `region` field to
 change the service endpoint.
 
-The CLI uses the correct split by default:
+The CLI uses the correct split by default and prints a human-readable summary:
+
+```bash
+kiro-credit-usage
+```
+
+For machine-readable output, add `--json`:
 
 ```bash
 kiro-credit-usage --json
@@ -68,25 +74,10 @@ If the service endpoint ever needs to be overridden, use `--service-region`;
 this does not affect the SSO region:
 
 ```bash
-kiro-credit-usage --service-region us-east-1 --json
+kiro-credit-usage --service-region us-east-1
 ```
 
-### SSO region and service region
-
-The region in the cached Kiro SSO token is the **SSO/OIDC region**. It is used
-only to refresh the token, for example `oidc.eu-west-1.amazonaws.com`. The
-CodeWhisperer Runtime API uses a separate **service region**, which defaults to
-`us-east-1` in this project. Do not edit the cached token's `region` field to
-change the service endpoint.
-
-The CLI uses the correct split by default:
-
-```bash
-kiro-credit-usage --json
-```
-
-If the service endpoint ever needs to be overridden, use `--service-region`;
-this does not affect the SSO region:
+You can combine it with `--json` when needed:
 
 ```bash
 kiro-credit-usage --service-region us-east-1 --json
@@ -127,6 +118,28 @@ Or just clone and install locally:
 git clone https://github.com/deltaguita/kiro-credit-usage.git
 cd kiro-credit-usage
 pip install -e .
+```
+
+If you use [uv](https://docs.astral.sh/uv/), you can install the CLI as an
+isolated tool instead:
+
+```bash
+git clone https://github.com/deltaguita/kiro-credit-usage.git
+cd kiro-credit-usage
+uv tool install .
+```
+
+After installation, run it directly from any directory with the default
+human-readable summary:
+
+```bash
+kiro-credit-usage
+```
+
+For machine-readable JSON output, use:
+
+```bash
+kiro-credit-usage --json
 ```
 
 No third-party dependencies — pure Python standard library.
